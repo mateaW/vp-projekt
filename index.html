@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA 2026 World Cup Stadiums</title>
+  <link rel="stylesheet" href="src/css/styles.css?v=35">
+  <link rel="stylesheet" href="libs/leaflet/leaflet.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>FIFA 2026 World Cup Stadiums</h1>
+      <button id="filters-toggle" class="header-menu-button" type="button" aria-label="Open filters" aria-controls="filters-sidebar" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <aside id="filters-sidebar" class="filters-sidebar" aria-hidden="true">
+    <div class="filters-sidebar-header">
+      <h2>Filters</h2>
+      <button id="filters-close" class="sidebar-close-button" type="button" aria-label="Close filters">&times;</button>
+    </div>
+    <section class="sidebar-section">
+      <div class="filter-group">
+        <div class="filter-header">
+          <h3>Countries</h3>
+          <button id="clear-filters" class="clear-filters-button" type="button" aria-label="Clear filters" title="Clear filters">
+            <img src="assets/icons/reset.png" alt="">
+          </button>
+        </div>
+        <div id="country-filters" class="checkbox-group"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-header">
+          <h3>Capacity</h3>
+          <span id="capacity-range-label" class="range-label"></span>
+        </div>
+        <div class="range-group">
+          <input id="capacity-min" type="range">
+          <input id="capacity-max" type="range">
+        </div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-header">
+          <h3>Matches</h3>
+          <span id="matches-range-label" class="range-label"></span>
+        </div>
+        <div class="range-group">
+          <input id="matches-min" type="range">
+          <input id="matches-max" type="range">
+        </div>
+      </div>
+    </section>
+  </aside>
+  <main class="page-content">
+    <div class="content-grid">
+      <section class="map-column">
+        <div class="map-sticky">
+          <section class="map-panel">
+            <div id="north-america-map" class="map-canvas"></div>
+          </section>
+        </div>
+      </section>
+      <aside class="content-panel dashboard-panel right-column">
+        <section class="panel-section">
+          <h2>Legend</h2>
+          <div class="country-legend">
+            <div class="country-legend-item">
+              <span class="country-legend-swatch country-legend-canada"></span>
+              <span>Canada</span>
+            </div>
+            <div class="country-legend-item">
+              <span class="country-legend-swatch country-legend-usa"></span>
+              <span>United States</span>
+            </div>
+            <div class="country-legend-item">
+              <span class="country-legend-swatch country-legend-mexico"></span>
+              <span>Mexico</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Overview</h2>
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-icon" aria-hidden="true">
+                  <img src="assets/icons/stadium.png" alt="">
+                </span>
+                <span class="kpi-label">Total stadiums</span>
+              </div>
+              <strong id="kpi-stadiums" class="kpi-value">0</strong>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-icon" aria-hidden="true">
+                  <img src="assets/icons/ball.png" alt="">
+                </span>
+                <span class="kpi-label">Total matches</span>
+              </div>
+              <strong id="kpi-matches" class="kpi-value">0</strong>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-icon" aria-hidden="true">
+                  <img src="assets/icons/people.png" alt="">
+                </span>
+                <span class="kpi-label">Average capacity</span>
+              </div>
+              <strong id="kpi-capacity" class="kpi-value">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Matches by Stadium</h2>
+          <div id="matches-bar-chart" class="bar-chart-canvas"></div>
+        </section>
+
+        <section class="panel-section chart-section">
+          <h2>Stadiums by Country</h2>
+          <div id="country-pie-chart" class="chart-canvas"></div>
+        </section>
+
+        <section class="panel-section chart-section">
+          <h2>Matches vs Capacity</h2>
+          <div id="matches-capacity-chart" class="chart-canvas"></div>
+        </section>
+
+        <section class="panel-section chart-section">
+          <h2>Matches by Stage and Stadium</h2>
+          <div id="stage-stacked-chart" class="stacked-chart-canvas"></div>
+        </section>
+
+        <section class="panel-section chart-section">
+          <h2>Stadium Timeline by Year Built</h2>
+          <div id="year-built-chart" class="chart-canvas"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="libs/d3.min.js"></script>
+  <script src="libs/leaflet/leaflet.js"></script>
+  <script src="src/js/map.js?v=26"></script>
+  <script src="src/js/charts.js?v=43"></script>
+  <script src="src/js/main.js?v=36"></script>
+</body>
+</html>
